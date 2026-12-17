@@ -1405,6 +1405,8 @@ class LickVncLauncher(object):
             return None
         # convert values from strings to int
         self.screens = [[int(val) for val in line] for line in find_dimensions]
+        self.screens[0][0] //= 2
+        self.screens[0][1] //= 2
         for screen in self.screens:
             logstr = f"Screen size: {screen[0]}x{screen[1]}"
             self.log.debug(logstr)
